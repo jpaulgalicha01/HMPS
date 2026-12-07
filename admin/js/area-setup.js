@@ -359,7 +359,7 @@ $("#categoryID").change(function(){
         const res = JSON.parse(response);
         if(res.status == 200){
             const drpDown = document.getElementById("CategoryLevel");
-            drpDown.innerHTML = '<option disabled selected>Select Category Level</option>';
+            // drpDown.innerHTML = '<option disabled selected>Select Category Level</option>';
             res.data.forEach(level => {
                 const option = document.createElement("option");
                 option.value = level.category_level_id;
