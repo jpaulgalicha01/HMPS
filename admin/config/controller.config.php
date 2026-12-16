@@ -954,21 +954,21 @@ class controller extends db
                     hl.houshold_id,
                     hl.household_number,
                     CONCAT(
-                COALESCE(
-                    (SELECT UPPER(
-                        GROUP_CONCAT(
-                            CONCAT(
-                                ir.first_name, ' ', 
-                                ir.middle_name, ' ', 
-                                ir.last_name, 
-                                CASE 
-                                    WHEN ir.suffix IS NOT NULL AND ir.suffix <> '' 
-                                    THEN CONCAT(', ', ir.suffix) 
-                                    ELSE '' 
-                                END
-                            )
-                            SEPARATOR ' AND '
-                        )
+                        COALESCE(
+                            (SELECT UPPER(
+                                GROUP_CONCAT(
+                                    CONCAT(
+                                        ir.first_name, ' ', 
+                                        ir.middle_name, ' ', 
+                                        ir.last_name, 
+                                        CASE 
+                                            WHEN ir.suffix IS NOT NULL AND ir.suffix <> '' 
+                                            THEN CONCAT(', ', ir.suffix) 
+                                            ELSE '' 
+                                        END
+                                    )
+                                    SEPARATOR ' AND '
+                                )
                     )
                     FROM household_member_list hm
                     left JOIN individual_records_list ir 
@@ -986,10 +986,10 @@ class controller extends db
                 cll.category_level_color
 
                 FROM household_list hl
-                left JOIN category_area c on ST_Within( hl.location,c.boundary)
-                left JOIN household_member_list hml on hl.houshold_id = hml.household_number
-                left JOIN individual_records_list ir on hml.person_unique_id = ir.person_unique_id
-                left JOIN category_list_level cll on c.category_level_id = cll.category_level_id
+                inner JOIN category_area c on ST_Within( hl.location,c.boundary)
+                inner JOIN household_member_list hml on hl.houshold_id = hml.household_number
+                inner JOIN individual_records_list ir on hml.person_unique_id = ir.person_unique_id
+                inner JOIN category_list_level cll on c.category_level_id = cll.category_level_id
         ";
         $sql .= $whereClause;
         $stmt = $this->PlsConnect()->prepare($sql);
