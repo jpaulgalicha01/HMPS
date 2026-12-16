@@ -986,10 +986,12 @@ class controller extends db
                 cll.category_level_color
 
                 FROM household_list hl
-                inner JOIN category_area c on ST_Within( hl.location,c.boundary)
+                -- inner JOIN category_area c on ST_Within( hl.location,c.boundary)
+                outer apply (SELECT TOP 1 c.category_level_id FROM category_area c WHERE ST_Within( hl.location,c.boundary) AND c.category_id = :category_id) c
+                outer apply (SELECT TOP 1 category_level_color FROM category_list_level cll WHERE c.category_level_id = cll.category_level_id) cll
                 inner JOIN household_member_list hml on hl.houshold_id = hml.household_number
                 inner JOIN individual_records_list ir on hml.person_unique_id = ir.person_unique_id
-                inner JOIN category_list_level cll on c.category_level_id = cll.category_level_id
+                -- inner JOIN category_list_level cll on c.category_level_id = cll.category_level_id
         ";
         $sql .= $whereClause;
         $stmt = $this->PlsConnect()->prepare($sql);
