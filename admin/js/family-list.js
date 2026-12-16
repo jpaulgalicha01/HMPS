@@ -16,32 +16,62 @@ const initializeIndividualRecTable = () => {
         },
         columns: [
             { title: "Referrence Number", data: "reference_number", className: "dt-body-center dt-head-center px-2",width: "30%"  },
-            { title: "Full Name", data: "full_name", className: "dt-body-center dt-head-center  px-2"},
+            { title: "Full Name", className: "dt-body-center dt-head-center  px-2",
+              // data: "full_name", 
+                render:function(data,type,row){
+                  if (data == null) return '';
+                  return `
+                    <a href="#" onlick="viewFamily('${row.person_unique_id}')"
+                  `
+                }
+
+            },
             {
                 title: "Action", data: "person_unique_id", className: "dt-body-center dt-head-center", width: "10%",
                 render: function (data, type, row) {
                     if (data == null) return '';
                     return `
-                     <div class="dropdown dropstart">
-                      <button class="btn btn-success btn-sm " data-bs-toggle="dropdown">
-                        <i class="fa fa-bars"></i>
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li class="dropdown-item">
-                          <button class="form-control btn btn-success btn-sm" onclick="updateFamily('${row.person_unique_id}')"><i class="fas fa-edit"></i> Edit</button>
-                        </li>
-                        <li class="dropdown-item">
-                          <button class="form-control btn btn-danger btn-sm" onclick="deleteIndividualRecords('${row.person_unique_id}','${row.reference_number}')"><i class="fas fa-trash"></i> Delete</button>
-                        </li>
-                      </ul>
-                    </div>
-                    `;
+                      <button class="form-control btn btn-danger btn-sm" onclick="deleteIndividualRecords('${row.person_unique_id}','${row.reference_number}')"><i class="fas fa-trash"></i> Delete</button>
+                    `
+                    // return `
+                    //  <div class="dropdown dropstart">
+                    //   <button class="btn btn-success btn-sm " data-bs-toggle="dropdown">
+                    //     <i class="fa fa-bars"></i>
+                    //   </button>
+                    //   <ul class="dropdown-menu">
+                    //     <li class="dropdown-item">
+                    //       <button class="form-control btn btn-success btn-sm" onclick="updateFamily('${row.person_unique_id}')"><i class="fas fa-edit"></i> Edit</button>
+                    //     </li>
+                    //     <li class="dropdown-item">
+                    //       <button class="form-control btn btn-danger btn-sm" onclick="deleteIndividualRecords('${row.person_unique_id}','${row.reference_number}')"><i class="fas fa-trash"></i> Delete</button>
+                    //     </li>
+                    //   </ul>
+                    // </div>
+                    // `;
                 }
             },
         ]
     });
 };
- function updateFamily(person_unique_id) {
+//  function updateFamily(person_unique_id) {
+//   var formData = new FormData();
+//   formData.append("get_records_person",true);
+//   formData.append("person_unique_id", person_unique_id);
+
+//   fncExecute("inputConfig.php",formData,function(response, textStatus, jqXHR){
+//       const res = JSON.parse(response);  
+//         if(res.status === 200) {
+//           // console.log(res.data)
+//           FillDataFormFromDB({ form:"#frmSubmitPersonalInfo", data:res.data[0] })
+//         }
+//   },"POST")
+  
+//    $("#btnData").html(`<i class="fas fa-edit"></i> Update Data`);
+//    $("#btdnResetForm").html(`<i class="fas fa-times"></i> Cancel`);
+//   $("#modalPersonalInfo").modal("show");
+// }
+
+ function viewFamily(person_unique_id) {
   var formData = new FormData();
   formData.append("get_records_person",true);
   formData.append("person_unique_id", person_unique_id);
