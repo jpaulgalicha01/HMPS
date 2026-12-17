@@ -144,9 +144,9 @@ class fetch extends controller
         return false;
     }
 
-    public function getAllPersonalRecords($term)
+    public function getAllPersonalRecords($term,$fromHouseholdMember )
     {
-        $stmt = $this->get_all_personal_records($term);
+        $stmt = $this->get_all_personal_records($term, $fromHouseholdMember);
         $response = [
             'status' => 200,
             'data' => $stmt,

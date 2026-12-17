@@ -343,7 +343,8 @@ function fncAddHouseHoldMembersBtn(args = {}) {
             data: function (params) {
                 return {
                     getAllPersonalRecords: true,
-                    term: params.term || ''
+                    term: params.term || '',
+                    FromHouseholdMember: true
                 };
             },
             processResults: function (response) {

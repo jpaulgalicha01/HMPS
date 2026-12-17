@@ -44,8 +44,7 @@ include 'includes/autoload.inc.php';
                                 <div class="mb-3">
                                     <label for="FatherName" class="form-label">Category Level:</label>
                                     <select class="form-select" id="CategoryLevel" name="CategoryLevel">
-                                        <option disabled selected>Select Family Name</option>
-                                        <option value="1" style="color:#ff0000;">asdd</option>
+                                        <option disabled selected>Select Category Level</option>
                                     </select>
                                 </div>
                                 <div class="text-end">

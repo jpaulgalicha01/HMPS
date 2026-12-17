@@ -359,9 +359,10 @@ $("#categoryID").change(function(){
         const res = JSON.parse(response);
         if(res.status == 200){
             const drpDown = document.getElementById("CategoryLevel");
-            // drpDown.innerHTML = '<option disabled selected>Select Category Level</option>';
+            drpDown.innerHTML = '<option disabled >Select Category Level</option>';
             res.data.forEach(level => {
                 const option = document.createElement("option");
+                option.setAttribute("selected", "selected");
                 option.value = level.category_level_id;
                 option.textContent = level.category_level_name;
                 option.style.backgroundColor = level.category_level_color;
@@ -401,5 +402,5 @@ $(document).on("submit","#SubmitCategoryArea",function(e){
 })
 function ResetForm(){
     $("#AreaSetup #SubmitCategoryArea")[0].reset(); // Reset form fields    
-    $("#AreaSetup #CategoryLevel").html('<option disabled selected>Select Category Level</option>'); // Reset category level dropdown
+    $("#AreaSetup #CategoryLevel").html('<option disabled >Select Category Level</option>'); // Reset category level dropdown
 }

@@ -756,7 +756,7 @@ class controller extends db
         }
     }
 
-    protected function get_all_personal_records($term)
+    protected function get_all_personal_records($term,$fromHouseholdMember)
     {
         try {
 
@@ -786,15 +786,19 @@ class controller extends db
                         END
                     )
                 ) LIKE UPPER(:term)
-                AND not exists (
+                AND (
+                    :fromHouseholdMember = 0 OR 
+                    not exists (
                     SELECT 1 
                     FROM household_member_list 
                     WHERE household_member_list.person_unique_id = individual_records_list.person_unique_id
+                )
                 )
             ");
             // Add wildcards here in PHP
             $likeTerm = "%{$term}%";
             $query->bindParam(":term", $likeTerm, PDO::PARAM_STR);
+            $query->bindParam(":fromHouseholdMember", $fromHouseholdMember, PDO::PARAM_BOOL);
             $query->execute();
             $rows = $query->fetchAll();
             $modified = array_map(function ($row) {
@@ -932,11 +936,27 @@ class controller extends db
     protected function get_houshold_list_with_category($categoryId, $filterType, $keyword)
     {
         $whereClause = "WHERE 1 = 1";
+        $joinClause = "";
         $params = [];
 
         if ($categoryId !== "All" && !empty($categoryId)) {
+            $joinClause .= " inner JOIN category_area c on ST_Within( hl.location,c.boundary)
+               inner JOIN category_list_level cll on c.category_level_id = cll.category_level_id
+            ";
             $whereClause .= " AND c.category_id = :category_id";
             $params[":category_id"] = $categoryId;
+        }else {
+            $joinClause .= " LEFT JOIN category_list_level cll
+                ON cll.category_level_id = (
+                    SELECT ca.category_level_id
+                    FROM category_area ca
+                    WHERE ST_Within(hl.location, ca.boundary)
+                    ORDER BY ca.category_level_id ASC
+                    LIMIT 1
+                )
+               
+            ";
+
         }
         if ($filterType !== null && $keyword !== '') {
             if ($filterType == '1') {
@@ -974,8 +994,7 @@ class controller extends db
                     left JOIN individual_records_list ir 
                         ON hm.person_unique_id = ir.person_unique_id
                     WHERE hm.household_number = hl.houshold_id 
-                        AND hm.family_order IN (1,2)
-                ), 'No Head')
+                        AND hm.family_order IN (1,2)), 'No Head')
                 , ' with ',
                 (SELECT COUNT(*) 
                     FROM household_member_list hm2
@@ -987,20 +1006,13 @@ class controller extends db
 
                 FROM household_list hl
                 -- left JOIN category_area c on ST_Within( hl.location,c.boundary)
-                LEFT JOIN category_area c
-                    ON c.category_level_id = (
-                        SELECT ca.category_level_id
-                        FROM category_area ca
-                        WHERE ST_Within(hl.location, ca.boundary)
-                        ORDER BY ca.category_level_id
-                        LIMIT 1
-                    )
-
-                left JOIN category_list_level cll on c.category_level_id = cll.category_level_id
+                -- inner  JOIN category_list_level cll on c.category_level_id = cll.category_level_id
                 inner JOIN household_member_list hml on hl.houshold_id = hml.household_number
                 inner JOIN individual_records_list ir on hml.person_unique_id = ir.person_unique_id
         ";
+        $sql .= $joinClause;
         $sql .= $whereClause;
+
         $stmt = $this->PlsConnect()->prepare($sql);
 
         foreach ($params as $key => $value) {

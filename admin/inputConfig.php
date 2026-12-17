@@ -229,11 +229,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else if (isset($_GET["getAllPersonalRecords"])) {
         // $term = secured(isset($_GET["term"])  || "");
         $term = "";
+        $fromHouseholdMember = isset($_GET["FromHouseholdMember"]) ? true : false;
         if (isset($_GET["term"])) {
             $term = secured($_GET["term"]);
         }
         $fetch = new fetch();
-        $fetch->getAllPersonalRecords($term);
+        $fetch->getAllPersonalRecords($term, $fromHouseholdMember);
     } else if (isset($_GET["getHousholdList"])) {
         $fetch = new fetch();
         $fetch->getHousholdList();
