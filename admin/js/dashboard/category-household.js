@@ -31,12 +31,31 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
-$(document).on("submit","#frmFilterList",function(e){
-  e.preventDefault();
+// $(document).on("submit","#frmFilterList",function(e){
+//   e.preventDefault();
+//   initializePropertyTable();
+// })
+
+
+// Creating a lazy load when typing in the keyword input field
+
+$(document).on("input","#frmFilterList #keyword",function(){
+    // Debounce the input event to avoid excessive calls
+    clearTimeout($.data(this, 'timer'));
+    var wait = setTimeout(initializePropertyTable, 500);
+    $(this).data('timer', wait);
+})
+
+$(document).on("change","#frmFilterList #drpPurok",function(){
   initializePropertyTable();
 })
 
 
+
+$(document).on("change","#frmFilterList #drpCategories",function(){
+
+  initializePropertyTable();
+})
 
 $(document).on("change","#frmFilterList #drpFilterType",function(){
     var value = $(this).val();
@@ -49,6 +68,7 @@ $(document).on("change","#frmFilterList #drpFilterType",function(){
     $("#frmFilterList #drpPurok").addClass("d-none");
     $("#frmFilterList #keyword").removeClass("d-none");
 
+    
 })
 
 const initializePropertyTable = () => {

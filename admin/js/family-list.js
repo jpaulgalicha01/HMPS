@@ -19,10 +19,10 @@ const initializeIndividualRecTable = () => {
             { title: "Full Name", className: "dt-body-center dt-head-center  px-2",
               // data: "full_name", 
                 render:function(data,type,row){
-                  if (data == null) return '';
+                  if (row.full_name == null) return '';
+
                   return `
-                    <a href="#" onlick="viewFamily('${row.person_unique_id}')"
-                  `
+                    <a href="javascript:void(0)" onclick="viewFamily('${row.person_unique_id}')">${row.full_name}</a>                `
                 }
 
             },

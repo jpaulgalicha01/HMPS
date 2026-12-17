@@ -27,7 +27,7 @@ function loadPolygons() {
       });
     },"GET");
     
-  }
+}
   // When a polygon is created
   map.on('draw:created', function (e) {
     var formdata = new FormData();

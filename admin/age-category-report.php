@@ -14,10 +14,6 @@ include_once './includes/navbar.php';
     <div class="row">
         <div class="col-12">
             <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 py-3">
-                <div>
-                    <h2 class="h4 mb-1">Age Category Report</h2>
-                    <div class="text-muted small" id="ageReportSummary" aria-live="polite">Loading residents...</div>
-                </div>
                 <div class="d-flex flex-wrap align-items-end gap-2">
                     <div>
                         <label for="ageReportPurok" class="form-label mb-1">Purok/Sitio</label>
@@ -39,9 +35,6 @@ include_once './includes/navbar.php';
                             <option value="60">Seniors / Older Adults: 60+ years</option>
                         </select>
                     </div>
-                    <button type="button" class="btn btn-outline-secondary" id="refreshAgeReport" title="Refresh report" aria-label="Refresh report">
-                        <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                    </button>
                     <button type="button" class="btn btn-outline-secondary" id="printAgeReport" title="Print report" aria-label="Print report">
                         <i class="fas fa-print" aria-hidden="true"></i>
                     </button>

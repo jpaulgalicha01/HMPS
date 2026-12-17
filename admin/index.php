@@ -140,9 +140,9 @@ include_once './includes/navbar.php';
                               ?>
                             </select>
                           </div>
-                          <div class="col-md-auto px-0 align-self-md-end text-md-end">
+                          <!-- <div class="col-md-auto px-0 align-self-md-end text-md-end">
                             <button class="btn btn-success btn-sm form-control" type="submit"><i class="fas fa-search"></i></button>
-                          </div>
+                          </div> -->
                         </form>
                         <div class="border rounded mt-3">
                           <table class="table table-sm  table-hover mb-0" aria-label="Household list" id="householdTable"></table>
