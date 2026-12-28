@@ -134,7 +134,20 @@ function houseHoldInfo(householdId, marker = null) {
         var tableList = "";
 
         $(".leaflet-modal").css("display","block");
-        map.fitBounds(marker.getBounds ? marker.getBounds() : L.latLngBounds([marker.getLatLng()]));
+
+        // Keep the selected marker outside the left-side household panel.
+        var markerLatLng = marker.getLatLng();
+        var targetZoom = Math.max(map.getZoom(), 20);
+
+        map.setView(markerLatLng, targetZoom, { animate: false });
+
+        var mapSize = map.getSize();
+        var modalWidth = $("#mapModal").outerWidth() || 350;
+        var modalGap = 12;
+        var markerTargetX = modalWidth + modalGap + ((mapSize.x - modalWidth - modalGap) * 0.35);
+        var panOffsetX = Math.round((mapSize.x / 2) - markerTargetX);
+
+        map.panBy([panOffsetX, 0], { animate: false });
         
         res2.HouseHoldMemberList.sort((a, b) => a.family_order - b.family_order);
         // Highlight clicked marker
